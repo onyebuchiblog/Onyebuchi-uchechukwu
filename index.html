@@ -1,80 +1,72 @@
-<!Doctype html>
-<Html lang="en">
-    <head>
-        <meta Charset="UTF-g">
-        <meta name="Viewport" content="Width=device-Width, initial- scale=1.0">
-        <title>My Portfolio</title>
-        <script async src="https://www.googletagmanager.com/gtm.js?id=G-FY3EBRNKE6"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-        <style>
-            Body {
-                font-family: Arial, Helvetica, sans-serif; background-color: #e0f2f1; /* Light Teal-mint - between blue and green */
-            }
-            header{
-                background-image: url('1797212487403.jpg');
-                background-repeat: no-repeat;
-                background-position: center;
-                background-color: rgb(27, 94, 32); /*  Fixed from cmyk */
-                padding: 20px;
-                text-align: center;
-            }
-            h1 {
-                color: rgb(230, 248, 230) /* green using RGB */;
-            }
-            h2{
-                color: hsl(124, 55%, 24%); /* blue using HSL */
-                font-style: italic;
-                text-decoration: underline;
-            }
-            main {
-                background: linear-gradient(to bottom, lightblue, white);
-            }
-            section{
-                margin: 20px;
-            }
-            ul {
-                list-style-type: square;
-            }
-            li {
-                line-height: 1.6;
-                padding-left: 10px;
-            }
-            a :link {color: darkblue;}
-            a :visited {color: purple;}
-            a :hover {color: red;}
-            img {
-                width: 100%;
-                max-width: 600px;
-                border-radius: 10px;
-                box-shadow: 5px 5px 10px gray;
-            }
-            </style>
-        <link rel="stylesheet" href="styles.css">
-    </head>
-    <body>
-        <header id="header">
-            <h1>welcome to my portfolio</h1>
-        </header>
-        <main><section><h2>About me</h2>
-        <p> I am ONYEBUCHI UCHECHUKWU PETER A Graduate of Plant Science and Biotechnology From Michael Okpara University Of Agriculture Umudike,
-            I am a web developer With passion For creating a beautiful, interactive and user friendly Web Pages, especially for agriculture and small businesses.
-            with my cisco certification in HTML, CSS and IOT, I combine plant science with technology to create smart, Agri-tech solutions.</p></section>
-    <section><h2>Projects</h2><p>Here are some of My recent Projects</p>
-    <ul>
-        <li>Project 1</li>
-        <li>Project 2</li>
-        <li>Project 3</li>
-    </ul>
-</section>
-<section><h2>Contact Me </h2>
-<p>Feel free to reach out to me via email or through my social media profiles.</p>
-<p><a href="mailto:uchechukwuonyebuchi3@gmail.com">Email me</a></p>
-</section>
-</main>
-<footer><p>(c) 2026 My Portfolio</p></footer>
-    </body>
-</Html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The portfolio of Uchechukwu Peter Onyebuchi, plant scientist and web developer.">
+  <title>Uchechukwu Peter Onyebuchi | Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Uchechukwu Peter Onyebuchi</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Plant science · Web development · Agri-tech</p>
+      <h1>Building useful digital tools for people and agriculture.</h1>
+      <p class="hero-copy">I’m Uchechukwu Peter Onyebuchi, a Plant Science and Biotechnology graduate exploring how technology can make information more useful for Nigerian communities and businesses.</p>
+      <a class="button" href="#projects">Explore my projects <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">A little about me</p>
+        <h2>Science-minded. People-focused.</h2>
+      </div>
+      <p class="body-copy">I graduated in Plant Science and Biotechnology from Michael Okpara University of Agriculture, Umudike. With training in HTML, CSS, and IoT, I’m interested in making clear, friendly web experiences—especially for agriculture and small businesses.</p>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="section-heading">
+        <p class="eyebrow">Selected work</p>
+        <h2>Projects with a purpose</h2>
+        <p class="body-copy">Each project has its own page and goal. Open a card to explore it.</p>
+      </div>
+      <div class="project-grid">
+        <a class="project-card" href="project-1.html">
+          <span class="project-number">01 / DATA & AGRICULTURE</span>
+          <h3>Nigeria Market Price Index</h3>
+          <p>Explore a starter data feed for agricultural product prices by state, market, and product.</p>
+          <span class="card-link">Open project <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="project-card project-card-muted" href="project-2.html">
+          <span class="project-number">02 / NEXT IDEA</span>
+          <h3>A project with a different goal</h3>
+          <p>A separate project page ready for your next idea. Add its purpose and details when you decide what to build.</p>
+          <span class="card-link">Open project <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div>
+        <p class="eyebrow">Have an idea?</p>
+        <h2>Let’s talk about it.</h2>
+      </div>
+      <a class="button button-light" href="mailto:uchechukwuonyebuchi3@gmail.com">Email me</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Uchechukwu Peter Onyebuchi</span>
+    <a href="#header">Back to top ↑</a>
+  </footer>
+</body>
+</html>
