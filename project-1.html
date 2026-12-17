@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nigeria Market Price Index | Uchechukwu Peter Onyebuchi</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="index.html">Uchechukwu Peter Onyebuchi</a>
+<nav aria-label="Main navigation">
+<a href="index.html#about">About</a>
+<a href="index.html#projects">Projects</a>
+<a href="index.html#contact">Contact</a>
+</nav>
+</header>
+
+<main>
+<section class="section">
+<div class="section-heading">
+<p class="eyebrow">Data &amp; Agriculture</p>
+<h1>Nigeria Market Price Index</h1>
+<p class="body-copy">A growing list of agricultural products, grouped by category. Prices by state and market are coming soon.</p>
+</div>
+<ul id="product-list"></ul>
+</section>
+</main>
+
+<footer class="site-footer">
+<span>&copy; 2026 Uchechukwu Peter Onyebuchi</span>
+<a href="index.html">Back to home</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const supabaseUrl = 'https://pbixyyfpkkpzzbpmocsg.supabase.co/rest/v1/';
+  const supabaseKey = 'sb_publishable_2v-DGKjx3WVXG9IVyBS70g_V_IeA7QK';
+  const client = supabase.createClient(supabaseUrl, supabaseKey);
+
+  async function loadProducts() {
+    const { data, error } = await client
+      .from('products')
+      .select('name, category')
+      .order('category');
+
+    if (error) {
+      console.error(error);
+      return;
+    }
+
+    const list = document.getElementById('product-list');
+    data.forEach(function (item) {
+      const li = document.createElement('li');
+      li.textContent = item.name + ' (' + item.category + ')';
+      list.appendChild(li);
+    });
+  }
+
+  loadProducts();
+</script>
+</body>
+</html>
