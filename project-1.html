@@ -38,26 +38,48 @@
   const supabaseKey = 'sb_publishable_2v-DGKjx3WVXG9IVyBS70g_V_IeA7QK';
   const client = supabase.createClient(supabaseUrl, supabaseKey);
 
-  async function loadProducts() {
-    const { data, error } = await client
-      .from('products')
-      .select('name, category')
-      .order('category');
+ async function loadProducts() {
+  const { data, error } = await client
+    .from('products')
+    .select('name, category, Prices("Price", "Unit", "Market", "Date_recorded")')
+    .order('category')
+    .order('Date_recorded', { referencedTable: 'Prices', ascending: false });
 
-    if (error) {
-      console.error(error);
-      return;
-    }
-
-    const list = document.getElementById('product-list');
-    data.forEach(function (item) {
-      const li = document.createElement('li');
-      li.textContent = item.name + ' (' + item.category + ')';
-      list.appendChild(li);
-    });
+  if (error) {
+    console.error(error);
+    return;
   }
 
-  loadProducts();
+  const list = document.getElementById('product-list');
+  list.innerHTML = '';
+
+  data.forEach(function (item) {
+    const li = document.createElement('li');
+    const p = item.Prices && item.Prices[0]; // latest price
+
+    const name = document.createElement('span');
+    name.className = 'product-name';
+    name.textContent = item.name + ' (' + item.category + ')';
+
+    const price = document.createElement('span');
+    price.className = 'product-price';
+    price.textContent = p && p.Price != null
+      ? '₦' + Number(p.Price).toLocaleString()
+      : 'Price not available';
+
+    const unit = document.createElement('span');
+    unit.className = 'product-unit';
+    unit.textContent = p && p.Unit ? 'per ' + p.Unit : '';
+
+    const market = document.createElement('span');
+    market.className = 'product-market';
+    market.textContent = p && p.Market ? p.Market : '';
+
+    li.append(name, price, unit, market);
+    list.appendChild(li);
+  });
+}
+ loadProducts(); 
 </script>
  
 </body>
