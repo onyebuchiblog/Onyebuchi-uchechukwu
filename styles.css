@@ -204,3 +204,24 @@ tbody tr:last-child td { border-bottom: 0; }
   .contact, body > footer.site-footer { align-items: flex-start; flex-direction: column; }
   main > section.section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
 }
+
+#product-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+  padding: 0.5rem 0;
+}
+
+.product-price {
+  font-weight: 600;
+}
+
+.product-unit {
+  opacity: 0.7;
+}
+
+.product-market {
+  font-size: 0.85em;
+  opacity: 0.6;
+}
